@@ -7,3 +7,8 @@ output "building_block_definitions" {
     }
   }
 }
+
+output "training_payment_method" {
+  description = "Reference of the Training payment method."
+  value       = meshstack_payment_method.training.ref
+}

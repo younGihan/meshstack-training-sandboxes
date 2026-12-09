@@ -140,3 +140,21 @@ variable "bbd_tags" {
     BB_Environment = ["training"]
   }
 }
+
+variable "training_payment_method" {
+  type = object({
+    name            = string
+    display_name    = string
+    amount          = optional(number)
+    expiration_date = optional(string)
+    tags            = optional(map(list(string)), {})
+  })
+  description = "Payment method created in the owning workspace for the sandboxes."
+  default = {
+    name         = "training"
+    display_name = "Training"
+    tags = {
+      paymentMethodType = ["internal"]
+    }
+  }
+}

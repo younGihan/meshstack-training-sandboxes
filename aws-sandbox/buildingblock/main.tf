@@ -25,6 +25,8 @@ resource "meshstack_project" "sandbox" {
   spec = {
     display_name = "AWS Sandbox ${var.name}"
     tags         = local.project_tags
+
+    payment_method_ref = var.payment_method
   }
 }
 

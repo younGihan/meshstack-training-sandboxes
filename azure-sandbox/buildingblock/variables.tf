@@ -70,6 +70,15 @@ variable "budget_alert_definition_version_uuid" {
   description = "UUID of the released Budget Alert building block definition version that is added to the sandbox tenant."
 }
 
+variable "payment_method" {
+  type = object({
+    kind = optional(string, "meshPaymentMethod")
+    name = string
+  })
+  default     = null
+  description = "Payment method of the sandbox project, chosen from the workspace's payment methods (e.g. Training)."
+}
+
 variable "project_tags" {
   type        = map(list(string))
   description = "Tags for the sandbox project. projectOwner is filled in with the creator's name."

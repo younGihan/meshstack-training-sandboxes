@@ -93,6 +93,14 @@ resource "meshstack_building_block_definition" "sandbox" {
         is_optional            = true
         updateable_by_consumer = true
       }
+      payment_method = {
+        assignment_type        = "PAYMENT_METHOD"
+        display_name           = "Payment Method"
+        description            = "Payment method the sandbox project is billed to. Pick Training."
+        type                   = "CODE"
+        display_order          = 4
+        updateable_by_consumer = true
+      }
       platform_ref = {
         assignment_type = "STATIC"
         display_name    = "Platform Reference"
