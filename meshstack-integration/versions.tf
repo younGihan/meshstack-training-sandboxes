@@ -11,5 +11,6 @@ terraform {
 
 # Log in once with: meshstack login --endpoint https://federation.demo.meshcloud.io
 provider "meshstack" {
-  profile = var.meshstack_profile
+  profile   = var.meshstack_profile
+  workspace = var.owning_workspace_identifier
 }

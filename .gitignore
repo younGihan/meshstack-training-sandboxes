@@ -2,4 +2,7 @@
 *.tfstate
 *.tfstate.*
 *.tfvars
+!terraform.auto.tfvars.json
 crash.log
+plan.out
+*.tfplan

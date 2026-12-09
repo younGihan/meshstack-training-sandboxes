@@ -87,3 +87,9 @@ variable "sandboxes" {
     }
   }
 }
+
+variable "runner_uuid" {
+  type        = string
+  description = "Building block runner that executes the sandbox runs."
+  default     = "04c83558-6c0d-462a-ac0c-6a2326565dc2" # meshcloud-hosted Runner (meshStack identity)
+}

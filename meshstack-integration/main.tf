@@ -17,6 +17,11 @@ resource "meshstack_building_block_definition" "sandbox" {
   version_spec = {
     draft = var.bbd_draft
 
+    runner_ref = {
+      kind = "meshBuildingBlockRunner"
+      uuid = var.runner_uuid
+    }
+
     implementation = {
       terraform = {
         repository_url                 = var.repository_url
