@@ -16,7 +16,7 @@ Definitions of the same cloud share one OpenTofu module; they differ only in nam
 | **Azure** | meshProject + Azure subscription (meshTenant) | `likvid-azure-sandbox` (clearance `sandbox`) | Azure Subscription Budget Alert (hub module `azure/budget-alert`) |
 | **GCP** | meshProject + Google Cloud project (meshTenant) | `likvid-gcp-dev` (clearance `cloud-native`) | GCP Budget Alert (hub module `gcp/budget-alert`) |
 
-Every sandbox project is billed to a payment method the trainee picks when ordering (input type `PAYMENT_METHOD`). `meshstack-integration` creates a **Training** payment method (`training`, tag `paymentMethodType: internal`) in `trainings-worksp` for this; creating it needs meshStack admin rights.
+The monthly budget (50) and the budget alert recipients are fixed by the platform team (`budget_contact_emails`, `monthly_budget_amount` in `meshstack-integration`); trainees only choose a sandbox name.
 
 The person who orders a sandbox becomes **Project Admin** of the new project and receives the budget alerts.
 The marketplace text trainees see — what they get and the Corndel class it is for — is rendered from `<cloud>-sandbox/README.md.tftpl`

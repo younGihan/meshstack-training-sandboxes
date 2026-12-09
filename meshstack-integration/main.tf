@@ -54,16 +54,7 @@ resource "meshstack_building_block_definition" "sandbox" {
       }
     }
 
-    inputs = merge(var.payment_method_input_enabled ? {
-      payment_method = {
-        assignment_type        = "PAYMENT_METHOD"
-        display_name           = "Payment Method"
-        description            = "Payment method the sandbox project is billed to. Pick Training."
-        type                   = "CODE"
-        display_order          = 4
-        updateable_by_consumer = true
-      }
-      } : {}, {
+    inputs = {
       workspace_identifier = {
         assignment_type = "WORKSPACE_IDENTIFIER"
         display_name    = "Workspace Identifier"
@@ -85,22 +76,18 @@ resource "meshstack_building_block_definition" "sandbox" {
         validation_regex_error_message = "Use 1-12 lowercase letters, digits or dashes, starting with a letter or digit."
       }
       monthly_budget_amount = {
-        assignment_type        = "USER_INPUT"
-        display_name           = "Monthly Budget"
-        description            = "Monthly budget for the sandbox. You get an email at 80 % actual and 100 % forecasted spend."
-        type                   = "INTEGER"
-        display_order          = 2
-        default_value          = jsonencode(var.default_monthly_budget)
-        updateable_by_consumer = true
+        assignment_type = "STATIC"
+        display_name    = "Monthly Budget"
+        description     = "Monthly budget of the sandbox, fixed by the platform team."
+        type            = "INTEGER"
+        argument        = jsonencode(var.monthly_budget_amount)
       }
       budget_contact_emails = {
-        assignment_type        = "USER_INPUT"
-        display_name           = "Budget Alert Emails (optional)"
-        description            = "Comma-separated emails for budget alerts. Leave empty to notify yourself."
-        type                   = "STRING"
-        display_order          = 3
-        is_optional            = true
-        updateable_by_consumer = true
+        assignment_type = "STATIC"
+        display_name    = "Budget Alert Emails"
+        description     = "Recipients of the budget alerts, fixed by the platform team."
+        type            = "STRING"
+        argument        = jsonencode(var.budget_contact_emails)
       }
       platform_ref = {
         assignment_type = "STATIC"
@@ -127,7 +114,7 @@ resource "meshstack_building_block_definition" "sandbox" {
         type            = "CODE"
         argument        = jsonencode(jsonencode(merge(var.project_tags, { LandingZoneClearance = [each.value.landing_zone_clearance] })))
       }
-    })
+    }
 
     outputs = {
       platform_tenant_id = {

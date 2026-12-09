@@ -20,7 +20,7 @@ variable "creator" {
 }
 
 # ---------------------------------------------------------------------------
-# Inputs the trainee fills in
+# Inputs the trainee fills in (name) and budget settings the platform team fixes
 # ---------------------------------------------------------------------------
 
 variable "name" {
@@ -41,7 +41,7 @@ variable "monthly_budget_amount" {
 
 variable "budget_contact_emails" {
   type        = string
-  description = "Comma-separated email addresses that receive budget alerts. Empty means the person who ordered the sandbox."
+  description = "Comma-separated email addresses that receive budget alerts. Set statically by the platform team; empty means the person who ordered the sandbox."
   default     = ""
 }
 
@@ -68,15 +68,6 @@ variable "landing_zone_ref" {
 variable "budget_alert_definition_version_uuid" {
   type        = string
   description = "UUID of the released Budget Alert building block definition version that is added to the sandbox tenant."
-}
-
-variable "payment_method" {
-  type = object({
-    kind = optional(string, "meshPaymentMethod")
-    name = string
-  })
-  default     = null
-  description = "Payment method of the sandbox project, chosen from the workspace's payment methods (e.g. Training)."
 }
 
 variable "project_tags" {

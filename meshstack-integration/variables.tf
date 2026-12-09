@@ -33,10 +33,15 @@ variable "bbd_draft" {
   default     = true
 }
 
-variable "default_monthly_budget" {
+variable "monthly_budget_amount" {
   type        = number
-  description = "Pre-filled monthly budget trainees can change when ordering."
+  description = "Monthly budget of every sandbox. Trainees cannot change it."
   default     = 50
+}
+
+variable "budget_contact_emails" {
+  type        = string
+  description = "Comma-separated recipients of every sandbox's budget alerts. Trainees cannot change it. Set it in a local, git-ignored *.tfvars file so the address stays out of this public repository."
 }
 
 variable "project_tags" {
@@ -145,28 +150,4 @@ variable "bbd_tags" {
   default = {
     BB_Environment = ["training"]
   }
-}
-
-variable "training_payment_method" {
-  type = object({
-    name            = string
-    display_name    = string
-    amount          = optional(number)
-    expiration_date = optional(string)
-    tags            = optional(map(list(string)), {})
-  })
-  description = "Payment method created in the owning workspace for the sandboxes."
-  default = {
-    name         = "training"
-    display_name = "Training"
-    tags = {
-      paymentMethodType = ["internal"]
-    }
-  }
-}
-
-variable "payment_method_input_enabled" {
-  type        = bool
-  description = "Offer the Payment Method input. meshStack requires it on every building block of a version that has it, so switch it off briefly to update or delete building blocks ordered before it existed."
-  default     = true
 }
