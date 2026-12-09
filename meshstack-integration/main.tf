@@ -3,6 +3,7 @@ resource "meshstack_building_block_definition" "sandbox" {
 
   metadata = {
     owned_by_workspace = var.owning_workspace_identifier
+    tags               = var.bbd_tags
   }
 
   spec = {

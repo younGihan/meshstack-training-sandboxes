@@ -93,3 +93,11 @@ variable "runner_uuid" {
   description = "Building block runner that executes the sandbox runs."
   default     = "04c83558-6c0d-462a-ac0c-6a2326565dc2" # meshcloud-hosted Runner (meshStack identity)
 }
+
+variable "bbd_tags" {
+  type        = map(list(string))
+  description = "Tags on the three building block definitions (keys must be tag definitions for meshBuildingBlockDefinition)."
+  default = {
+    BB_Environment = ["training"]
+  }
+}
