@@ -158,3 +158,9 @@ variable "training_payment_method" {
     }
   }
 }
+
+variable "payment_method_input_enabled" {
+  type        = bool
+  description = "Offer the Payment Method input. meshStack requires it on every building block of a version that has it, so switch it off briefly to update or delete building blocks ordered before it existed."
+  default     = true
+}
