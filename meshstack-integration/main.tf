@@ -1,5 +1,19 @@
+locals {
+  # One definition per Corndel class and cloud, keyed "<class>-<cloud>", e.g. "data-engineer-aws".
+  sandboxes = {
+    for pair in setproduct(keys(var.corndel_classes), keys(var.clouds)) : "${pair[0]}-${pair[1]}" => merge(
+      var.clouds[pair[1]],
+      {
+        cloud   = pair[1]
+        class   = var.corndel_classes[pair[0]]
+        display = "Corndel ${var.corndel_classes[pair[0]].name} – ${var.clouds[pair[1]].cloud_name} Sandbox"
+      }
+    )
+  }
+}
+
 resource "meshstack_building_block_definition" "sandbox" {
-  for_each = var.sandboxes
+  for_each = local.sandboxes
 
   metadata = {
     owned_by_workspace = var.owning_workspace_identifier
@@ -7,12 +21,19 @@ resource "meshstack_building_block_definition" "sandbox" {
   }
 
   spec = {
-    display_name     = each.value.display_name
-    description      = each.value.description
+    display_name     = each.value.display
+    description      = "Your own ${each.value.tenant_noun} with a budget alert for the hands-on labs of Corndel's ${each.value.class.name} apprenticeship."
     symbol           = each.value.symbol
     target_type      = "WORKSPACE_LEVEL"
     run_transparency = true
-    readme           = chomp(file("${path.module}/../${each.key}-sandbox/README.md"))
+    readme = chomp(templatefile("${path.module}/../${each.value.cloud}-sandbox/README.md.tftpl", {
+      display_name       = each.value.display
+      programme_name     = each.value.class.name
+      programme_url      = each.value.class.url
+      programme_duration = each.value.class.duration
+      programme_topics   = each.value.class.topics
+      practise_with      = each.value.class.practise_with[each.value.cloud]
+    }))
   }
 
   version_spec = {
@@ -26,7 +47,7 @@ resource "meshstack_building_block_definition" "sandbox" {
     implementation = {
       terraform = {
         repository_url                 = var.repository_url
-        repository_path                = trimprefix("${var.repository_base_path}/${each.key}-sandbox/buildingblock", "/")
+        repository_path                = trimprefix("${var.repository_base_path}/${each.value.cloud}-sandbox/buildingblock", "/")
         ref_name                       = var.git_ref
         terraform_version              = "1.12.5"
         use_mesh_http_backend_fallback = true
@@ -133,4 +154,18 @@ resource "meshstack_building_block_definition" "sandbox" {
       "TENANT_SAVE",
     ]
   }
+}
+
+# The first three definitions were keyed by cloud only; they become the Data Engineer ones.
+moved {
+  from = meshstack_building_block_definition.sandbox["aws"]
+  to   = meshstack_building_block_definition.sandbox["data-engineer-aws"]
+}
+moved {
+  from = meshstack_building_block_definition.sandbox["azure"]
+  to   = meshstack_building_block_definition.sandbox["data-engineer-azure"]
+}
+moved {
+  from = meshstack_building_block_definition.sandbox["gcp"]
+  to   = meshstack_building_block_definition.sandbox["data-engineer-gcp"]
 }

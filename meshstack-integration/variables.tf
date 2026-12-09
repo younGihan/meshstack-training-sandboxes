@@ -50,40 +50,76 @@ variable "project_tags" {
   }
 }
 
-variable "sandboxes" {
+variable "clouds" {
   type = map(object({
-    display_name                         = string
-    description                          = string
+    cloud_name                           = string
+    tenant_noun                          = string
     platform_uuid                        = string
     landing_zone_name                    = string
     budget_alert_definition_version_uuid = string
     symbol                               = string
   }))
-  description = "One entry per cloud. Values below point at platforms, landing zones and Budget Alert definitions in federation.demo.meshcloud.io."
+  description = "One entry per cloud. Values point at platforms, landing zones and Budget Alert definitions in federation.demo.meshcloud.io."
   default = {
     aws = {
-      display_name                         = "AWS Sandbox"
-      description                          = "Your own AWS account with a budget alert for hands-on cloud training (e.g. Corndel Data Engineer and Applied AI Engineer apprenticeships)."
+      cloud_name                           = "AWS"
+      tenant_noun                          = "AWS account"
       platform_uuid                        = "a73f79d1-d2f4-11ed-8b54-0e0c9ab060b8" # likvid-cloud / aws
       landing_zone_name                    = "sandbox-landing-zone"
       budget_alert_definition_version_uuid = "578948a2-36ca-473d-8173-0de9fac32d4b" # AWS Budget Alert v2
       symbol                               = "https://raw.githubusercontent.com/meshcloud/meshstack-hub/main/modules/aws/logo.svg"
     }
     azure = {
-      display_name                         = "Azure Sandbox"
-      description                          = "Your own Azure subscription with a budget alert for hands-on cloud training (e.g. Corndel Applied AI Engineer and Data Engineer apprenticeships)."
+      cloud_name                           = "Azure"
+      tenant_noun                          = "Azure subscription"
       platform_uuid                        = "a73f784d-d2f4-11ed-8b54-0e0c9ab060b8" # likvid-cloud / azure
       landing_zone_name                    = "likvid-azure-sandbox"
       budget_alert_definition_version_uuid = "a0aa1ded-8021-4bd6-9f9d-6c2194bd484c" # Azure Subscription Budget Alert v13
       symbol                               = "https://raw.githubusercontent.com/meshcloud/meshstack-hub/main/modules/azure/logo.svg"
     }
     gcp = {
-      display_name                         = "GCP Sandbox"
-      description                          = "Your own Google Cloud project with a budget alert for hands-on cloud training (e.g. Corndel Data Engineer and Applied AI Engineer apprenticeships)."
+      cloud_name                           = "GCP"
+      tenant_noun                          = "Google Cloud project"
       platform_uuid                        = "a73f78f2-d2f4-11ed-8b54-0e0c9ab060b8" # likvid-cloud / gcp
       landing_zone_name                    = "likvid-gcp-dev"
       budget_alert_definition_version_uuid = "c4311e74-82e6-4c18-8ebb-130bce8c6614" # GCP Budget Alert v2
       symbol                               = "https://raw.githubusercontent.com/meshcloud/meshstack-hub/main/modules/gcp/logo.png"
+    }
+  }
+}
+
+variable "corndel_classes" {
+  type = map(object({
+    name     = string # Corndel class name, used in the definition name
+    url      = string
+    duration = string
+    topics   = string
+    # What to practise, per cloud key of var.clouds
+    practise_with = map(string)
+  }))
+  description = "Corndel classes a sandbox is offered for. One definition is created per class and cloud."
+  default = {
+    "data-engineer" = {
+      name     = "Level 5 Data Engineer"
+      url      = "https://www.corndel.com/course/level-5-data-engineer"
+      duration = "16 months + 4 months assessment"
+      topics   = "Cloud computing platforms, data pipelines and ETL across on-premise and cloud environments, data modelling, SQL and Python, Spark and streaming frameworks, data governance."
+      practise_with = {
+        aws   = "S3, Glue, Athena, Redshift, Kinesis and EMR."
+        azure = "Data Factory, Synapse / Fabric, Databricks, Event Hubs and Storage accounts."
+        gcp   = "BigQuery, Cloud Storage, Dataflow, Dataproc and Pub/Sub."
+      }
+    }
+    "applied-ai-engineer" = {
+      name     = "Level 6 Applied AI Engineer"
+      url      = "https://www.corndel.com/course/level-6-applied-ai-engineer"
+      duration = "18 months + 4 months assessment"
+      topics   = "Cloud architecture, secure cloud pipelines and storage, Infrastructure-as-Code, CI/CD, containerisation and MLOps, LLM hosting and RAG services. The programme is supported by Microsoft."
+      practise_with = {
+        aws   = "SageMaker, Bedrock, Lambda, ECS and Terraform/CloudFormation."
+        azure = "Azure Machine Learning, Azure OpenAI / AI Foundry, AKS, Container Apps and Bicep/Terraform."
+        gcp   = "Vertex AI, Gemini, Cloud Run, GKE and Terraform."
+      }
     }
   }
 }

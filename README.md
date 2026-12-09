@@ -1,15 +1,24 @@
 # meshStack Training Sandboxes (AWS · Azure · GCP)
 
-Three workspace-level building blocks for meshStack that give trainees their own cloud sandbox in one click:
+Workspace-level building blocks for meshStack that give trainees of [Corndel](https://www.corndel.com/) apprenticeships their own cloud sandbox in one click.
+One definition exists per Corndel class and cloud (six in total), all tagged `BB_Environment: training`:
 
-| Building block | Creates | Landing zone | Simple resource inside the tenant |
+| Corndel class | AWS | Azure | GCP |
 |---|---|---|---|
-| **AWS Sandbox** | meshProject + AWS account (meshTenant) | `sandbox-landing-zone` | AWS Budget Alert (hub module `aws/budget-alert`) |
-| **Azure Sandbox** | meshProject + Azure subscription (meshTenant) | `likvid-azure-sandbox` | Azure Subscription Budget Alert (hub module `azure/budget-alert`) |
-| **GCP Sandbox** | meshProject + Google Cloud project (meshTenant) | `likvid-gcp-dev` | GCP Budget Alert (hub module `gcp/budget-alert`) |
+| [Level 5 Data Engineer](https://www.corndel.com/course/level-5-data-engineer) | Corndel Level 5 Data Engineer – AWS Sandbox | … – Azure Sandbox | … – GCP Sandbox |
+| [Level 6 Applied AI Engineer](https://www.corndel.com/course/level-6-applied-ai-engineer) | Corndel Level 6 Applied AI Engineer – AWS Sandbox | … – Azure Sandbox | … – GCP Sandbox |
+
+Definitions of the same cloud share one OpenTofu module; they differ only in name, description and readme.
+
+| Cloud | Creates | Landing zone | Simple resource inside the tenant |
+|---|---|---|---|
+| **AWS** | meshProject + AWS account (meshTenant) | `sandbox-landing-zone` | AWS Budget Alert (hub module `aws/budget-alert`) |
+| **Azure** | meshProject + Azure subscription (meshTenant) | `likvid-azure-sandbox` | Azure Subscription Budget Alert (hub module `azure/budget-alert`) |
+| **GCP** | meshProject + Google Cloud project (meshTenant) | `likvid-gcp-dev` | GCP Budget Alert (hub module `gcp/budget-alert`) |
 
 The person who orders a sandbox becomes **Project Admin** of the new project and receives the budget alerts.
-The marketplace text trainees see — what they get and which [Corndel](https://www.corndel.com/) programmes it supports — is in each `<cloud>-sandbox/README.md`.
+The marketplace text trainees see — what they get and the Corndel class it is for — is rendered from `<cloud>-sandbox/README.md.tftpl`
+with the class details from `corndel_classes` in `meshstack-integration/variables.tf`. Add a class there to get three more definitions.
 
 ## How it works
 
@@ -26,9 +35,9 @@ Deleting the sandbox building block deletes the budget alert, the tenant and the
 
 ```
 <cloud>-sandbox/
-├── README.md              marketplace readme (what trainees get, Corndel programmes)
+├── README.md.tftpl        marketplace readme template (what trainees get, Corndel class)
 └── buildingblock/         OpenTofu module the runner executes
-meshstack-integration/     creates the three building block definitions in meshStack
+meshstack-integration/     creates the six building block definitions in meshStack
 ```
 
 ## Deploy the definitions
@@ -44,4 +53,4 @@ tofu apply -var repository_url=https://github.com/younGihan/meshstack-training-s
 Definitions start as drafts (`bbd_draft = true`), orderable only in the owning workspace `trainings-worksp`.
 After a successful test order, apply with `-var bbd_draft=false` to release them to the marketplace.
 
-Platform UUIDs, landing zones and Budget Alert definition versions are set in `meshstack-integration/variables.tf` (`sandboxes`).
+Platform UUIDs, landing zones and Budget Alert definition versions are set in `meshstack-integration/variables.tf` (`clouds`), the Corndel classes in `corndel_classes`.
