@@ -6,7 +6,7 @@ locals {
       {
         cloud   = pair[1]
         class   = var.corndel_classes[pair[0]]
-        display = "Corndel ${var.corndel_classes[pair[0]].name} – ${var.clouds[pair[1]].cloud_name} Sandbox"
+        display = "${var.corndel_classes[pair[0]].title} – ${var.clouds[pair[1]].cloud_name} Sandbox (${var.corndel_classes[pair[0]].level})"
       }
     )
   }

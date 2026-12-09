@@ -5,8 +5,8 @@ One definition exists per Corndel class and cloud (six in total), all tagged `BB
 
 | Corndel class | AWS | Azure | GCP |
 |---|---|---|---|
-| [Level 5 Data Engineer](https://www.corndel.com/course/level-5-data-engineer) | Corndel Level 5 Data Engineer – AWS Sandbox | … – Azure Sandbox | … – GCP Sandbox |
-| [Level 6 Applied AI Engineer](https://www.corndel.com/course/level-6-applied-ai-engineer) | Corndel Level 6 Applied AI Engineer – AWS Sandbox | … – Azure Sandbox | … – GCP Sandbox |
+| [Level 5 Data Engineer](https://www.corndel.com/course/level-5-data-engineer) | Data Engineer – AWS Sandbox (Level 5) | … – Azure Sandbox (…) | … – GCP Sandbox (…) |
+| [Level 6 Applied AI Engineer](https://www.corndel.com/course/level-6-applied-ai-engineer) | Applied AI Engineer – AWS Sandbox (Level 6) | … – Azure Sandbox (…) | … – GCP Sandbox (…) |
 
 Definitions of the same cloud share one OpenTofu module; they differ only in name, description and readme.
 

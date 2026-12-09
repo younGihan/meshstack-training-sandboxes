@@ -93,7 +93,9 @@ variable "clouds" {
 
 variable "corndel_classes" {
   type = map(object({
-    name     = string # Corndel class name, used in the definition name
+    name     = string # full Corndel course name, used in the readme
+    title    = string # course name without level, used in the definition name
+    level    = string # appended to the definition name
     url      = string
     duration = string
     topics   = string
@@ -104,6 +106,8 @@ variable "corndel_classes" {
   default = {
     "data-engineer" = {
       name     = "Level 5 Data Engineer"
+      title    = "Data Engineer"
+      level    = "Level 5"
       url      = "https://www.corndel.com/course/level-5-data-engineer"
       duration = "16 months + 4 months assessment"
       topics   = "Cloud computing platforms, data pipelines and ETL across on-premise and cloud environments, data modelling, SQL and Python, Spark and streaming frameworks, data governance."
@@ -115,6 +119,8 @@ variable "corndel_classes" {
     }
     "applied-ai-engineer" = {
       name     = "Level 6 Applied AI Engineer"
+      title    = "Applied AI Engineer"
+      level    = "Level 6"
       url      = "https://www.corndel.com/course/level-6-applied-ai-engineer"
       duration = "18 months + 4 months assessment"
       topics   = "Cloud architecture, secure cloud pipelines and storage, Infrastructure-as-Code, CI/CD, containerisation and MLOps, LLM hosting and RAG services. The programme is supported by Microsoft."
