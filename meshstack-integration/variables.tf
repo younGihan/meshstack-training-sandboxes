@@ -41,12 +41,11 @@ variable "default_monthly_budget" {
 
 variable "project_tags" {
   type        = map(list(string))
-  description = "Tags every sandbox project gets. projectOwner is added by the building block."
+  description = "Tags every sandbox project gets. LandingZoneClearance comes from var.clouds, projectOwner from the building block."
   default = {
-    environment          = ["dev"]
-    LandingZoneClearance = ["sandbox"]
-    Schutzbedarf         = ["public"]
-    ResponsibilityLevel  = ["Beginner"]
+    environment         = ["dev"]
+    Schutzbedarf        = ["public"]
+    ResponsibilityLevel = ["Beginner"]
   }
 }
 
@@ -56,6 +55,7 @@ variable "clouds" {
     tenant_noun                          = string
     platform_uuid                        = string
     landing_zone_name                    = string
+    landing_zone_clearance               = string # project LandingZoneClearance tag; must match the LZ's LandingZoneFamily
     budget_alert_definition_version_uuid = string
     symbol                               = string
   }))
@@ -65,7 +65,8 @@ variable "clouds" {
       cloud_name                           = "AWS"
       tenant_noun                          = "AWS account"
       platform_uuid                        = "a73f79d1-d2f4-11ed-8b54-0e0c9ab060b8" # likvid-cloud / aws
-      landing_zone_name                    = "sandbox-landing-zone"
+      landing_zone_name                    = "likvid-aws-dev"                       # "sandbox-landing-zone" is tagged environment=Development, which no project can match
+      landing_zone_clearance               = "cloud-native"
       budget_alert_definition_version_uuid = "578948a2-36ca-473d-8173-0de9fac32d4b" # AWS Budget Alert v2
       symbol                               = "https://raw.githubusercontent.com/meshcloud/meshstack-hub/main/modules/aws/logo.svg"
     }
@@ -74,6 +75,7 @@ variable "clouds" {
       tenant_noun                          = "Azure subscription"
       platform_uuid                        = "a73f784d-d2f4-11ed-8b54-0e0c9ab060b8" # likvid-cloud / azure
       landing_zone_name                    = "likvid-azure-sandbox"
+      landing_zone_clearance               = "sandbox"
       budget_alert_definition_version_uuid = "a0aa1ded-8021-4bd6-9f9d-6c2194bd484c" # Azure Subscription Budget Alert v13
       symbol                               = "https://raw.githubusercontent.com/meshcloud/meshstack-hub/main/modules/azure/logo.svg"
     }
@@ -81,7 +83,8 @@ variable "clouds" {
       cloud_name                           = "GCP"
       tenant_noun                          = "Google Cloud project"
       platform_uuid                        = "a73f78f2-d2f4-11ed-8b54-0e0c9ab060b8" # likvid-cloud / gcp
-      landing_zone_name                    = "likvid-gcp-dev"
+      landing_zone_name                    = "likvid-gcp-dev"                       # no GCP sandbox landing zone exists
+      landing_zone_clearance               = "cloud-native"
       budget_alert_definition_version_uuid = "c4311e74-82e6-4c18-8ebb-130bce8c6614" # GCP Budget Alert v2
       symbol                               = "https://raw.githubusercontent.com/meshcloud/meshstack-hub/main/modules/gcp/logo.png"
     }

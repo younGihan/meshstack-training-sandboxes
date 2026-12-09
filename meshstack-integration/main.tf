@@ -116,7 +116,7 @@ resource "meshstack_building_block_definition" "sandbox" {
         assignment_type = "STATIC"
         display_name    = "Project Tags"
         type            = "CODE"
-        argument        = jsonencode(jsonencode(var.project_tags))
+        argument        = jsonencode(jsonencode(merge(var.project_tags, { LandingZoneClearance = [each.value.landing_zone_clearance] })))
       }
     }
 
